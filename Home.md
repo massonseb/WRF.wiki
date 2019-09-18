@@ -1,1 +1,1 @@
-## notes on seaice coupling
+## [notes on seaice coupling](seaice_coupling)
