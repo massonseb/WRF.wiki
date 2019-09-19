@@ -11,14 +11,26 @@ options : \
 ``` seaice_thickness_opt                = 1``` \
  ==> Field ICEDEPTH is required if SEAICE_THICKNESS_OPT=1 \
 ``` fractional_seaice                   = 1``` \
+ ==> variable XICE, corresponds to variable SEAICE of NetCDF file
 
-SUBROUTINE med_sidata_input
+```fortran
 SUBROUTINE optional_input
 SUBROUTINE optional_ice
 SUBROUTINE optional_ice in share/module_optional_input.F define 
      flag_icedepth      flag_icefrac 
       flag_albsi        flag_snowsi 
+```
 
+```
+XICE     : SURFACE_DRIVER + RADIATION + PBL   "SEA ICE FLAG"  ""
+XICEM    : SURFACE_DRIVER ONLY                "SEA ICE FLAG (PREVIOUS STEP)"  ""
+SNOW     : SURFACE_DRIVER + RADIATION + PBL   "SNOW WATER EQUIVALENT"    "kg m-2"
+ICEDEPTH : SURFACE_DRIVER ONLY SEAICE_NOAH    "SEA ICE THICKNESS"  "m"
+ALBSI    : SURFACE_DRIVER ONLY                "SEA ICE ALBEDO"  ""
+SNOWSI   : SURFACE_DRIVER ONLY SEAICE_NOAH    "SNOW DEPTH ON SEA ICE"  "m"
+SNOWH    : SURFACE_DRIVER ONLY                "PHYSICAL SNOW DEPTH"      "m"
+SNOWC    : SURFACE_DRIVER ONLY                "FLAG INDICATING SNOW COVERAGE (1 FOR SNOW COVER)"  ""
+```
 
 ## Albedo
 
@@ -31,7 +43,7 @@ SUBROUTINE optional_ice in share/module_optional_input.F define
 * iopt_alb
 * usemonalb
 
-```
+```fortran
    INTEGER, INTENT(IN)::   SEAICE_ALBEDO_OPT
    REAL,    INTENT(IN)::   SEAICE_ALBEDO_DEFAULT
    REAL, DIMENSION( ims:ime , jms:jme ), INTENT(INOUT)::   ALBSI
